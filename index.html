@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍗 Ihaw-Ihaw Defender</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="embers"></div>
+<div id="smoke-container"></div>
+
+<!-- TITLE SCREEN -->
+<div class="screen active" id="title-screen">
+    <div class="title-wrapper">
+        <div class="title-eyebrow">⚡ PINOY PRIDE GAME ⚡</div>
+        <div class="main-title">IHAW-IHAW<br>DEFENDER</div>
+        <div class="title-tagline">🔥 Iligtas ang Pagkain • 10 Levels • Sobrang Init! 🔥</div>
+    </div>
+
+    <div class="food-ticker">
+        <div class="food-ticker-inner">
+            🍗 MANOK &nbsp; 🍖 LIEMPO &nbsp; 🌽 MAIS &nbsp; 🦑 PUSIT &nbsp;
+            🍠 KAMOTE &nbsp; 🥩 BAKA &nbsp; 🍢 ISAW &nbsp; 🧅 SIBUYAS &nbsp;
+            🍗 MANOK &nbsp; 🍖 LIEMPO &nbsp; 🌽 MAIS &nbsp; 🦑 PUSIT
+        </div>
+    </div>
+
+    <div class="tips-row">
+        <div class="tip-box">👆<br><span>I-click ang pagkain</span></div>
+        <div class="tip-box">⚡<br><span>Bumibilis sa bawat level</span></div>
+        <div class="tip-box">🔥<br><span>Combo = dagdag puntos</span></div>
+        <div class="tip-box">💎<br><span>Bonus item = +35 pts</span></div>
+        <div class="tip-box">❤️<br><span>3 buhay ka lang!</span></div>
+    </div>
+
+    <div class="name-box">
+        <label>👤 Pangalan mo, Pare/Mare:</label>
+        <input type="text" id="player-name" placeholder="e.g. IhawMaster" maxlength="15" />
+    </div>
+
+    <div class="title-btns">
+        <button class="btn btn-fire" onclick="startFromTitle()">🔥 MAGLARO NA!</button>
+        <button class="btn btn-ghost" onclick="showScreen('leaderboard-screen')">🏆 Hall of Flame</button>
+    </div>
+</div>
+
+<!-- LEVEL UP SCREEN -->
+<div class="screen" id="levelup-screen">
+    <div class="levelup-card">
+        <div class="levelup-emoji">🔥</div>
+        <div class="levelup-title">LEVEL UP!</div>
+        <div class="levelup-sub">Handa ka ba sa susunod?</div>
+        <div class="levelup-info">
+            <div class="li-row"><span>📊 Level</span><span id="lu-level">2</span></div>
+            <div class="li-row"><span>⚡ Bilis ng Sunog</span><span id="lu-speed">Mas Mabilis!</span></div>
+            <div class="li-row"><span>🍱 Pagkain sa Screen</span><span id="lu-food">Mas Marami!</span></div>
+        </div>
+        <button class="btn btn-fire" id="lu-continue-btn">SIGE NA! ➡️</button>
+    </div>
+</div>
+
+<!-- GAME SCREEN -->
+<div class="screen" id="game-screen">
+
+    <!-- TOP HUD -->
+    <div id="hud">
+        <div class="hud-block">
+            <div class="hud-label">PLAYER</div>
+            <div class="hud-val" id="hud-player">---</div>
+        </div>
+        <div class="hud-block">
+            <div class="hud-label">⭐ SCORE</div>
+            <div class="hud-val highlight-yellow" id="score-val">0</div>
+        </div>
+        <div class="hud-block center-hud">
+            <div class="level-ring" id="level-ring">
+                <span class="level-num" id="level-num">1</span>
+                <span class="level-word">LEVEL</span>
+            </div>
+        </div>
+        <div class="hud-block">
+            <div class="hud-label">⏱ ORAS</div>
+            <div class="hud-val highlight-orange" id="timer-val">20</div>
+        </div>
+        <div class="hud-block">
+            <div class="hud-label">❤️ BUHAY</div>
+            <div class="hud-val" id="lives-val">❤️❤️❤️</div>
+        </div>
+    </div>
+
+    <!-- LEVEL PROGRESS BAR -->
+    <div id="level-progress-wrap">
+        <div id="level-progress-bar"></div>
+        <div id="level-progress-label">LEVEL 1 — Kaya mo yan!</div>
+    </div>
+
+    <!-- GAME AREA -->
+    <div id="game-container">
+        <div id="combo-display"></div>
+
+        <!-- Grill decoration -->
+        <div class="grill-deco">
+            <div class="grill-bar"></div><div class="grill-bar"></div>
+            <div class="grill-bar"></div><div class="grill-bar"></div>
+            <div class="grill-bar"></div><div class="grill-bar"></div>
+            <div class="grill-bar"></div><div class="grill-bar"></div>
+            <div class="grill-bar"></div><div class="grill-bar"></div>
+            <div class="grill-bar"></div><div class="grill-bar"></div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div class="overlay" id="go-overlay">
+            <div class="go-title">SUNOG NA! 😱</div>
+            <div class="go-sub">Ay nako, nasunog ang ihaw!</div>
+            <div class="go-score-card">
+                <div class="gsc-name" id="go-name"></div>
+                <div class="gsc-label">FINAL SCORE</div>
+                <div class="gsc-score" id="go-score">0</div>
+                <div class="gsc-level">Nakarating sa <span id="go-level">Level 1</span></div>
+            </div>
+            <div class="go-btns">
+                <button class="btn btn-fire" onclick="restartGame()">🔄 Ulit!</button>
+                <button class="btn btn-ghost" onclick="showScreen('leaderboard-screen')">🏆 Scores</button>
+                <button class="btn btn-ghost" onclick="showScreen('title-screen')">🏠 Menu</button>
+            </div>
+        </div>
+
+        <!-- Win Overlay -->
+        <div class="overlay" id="win-overlay">
+            <div class="win-title">🏆 WINNER KA! 🏆</div>
+            <div class="win-sub">Natapos mo ang lahat ng 10 levels!</div>
+            <div class="go-score-card">
+                <div class="gsc-name" id="win-name"></div>
+                <div class="gsc-label">FINAL SCORE</div>
+                <div class="gsc-score" id="win-score">0</div>
+                <div class="gsc-level">🔥 IHAW MASTER! 🔥</div>
+            </div>
+            <div class="go-btns">
+                <button class="btn btn-fire" onclick="restartGame()">🔄 Ulit!</button>
+                <button class="btn btn-ghost" onclick="showScreen('leaderboard-screen')">🏆 Scores</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- LEADERBOARD -->
+<div class="screen" id="leaderboard-screen">
+    <div class="lb-card">
+        <div class="lb-title">🏆 HALL OF FLAME</div>
+        <div class="lb-sub">MGA PINAKAMAHUSAY NA MANLALARO</div>
+        <div id="lb-list"></div>
+        <div class="lb-btns">
+            <button class="btn btn-fire" onclick="backFromLB()">🔙 Bumalik</button>
+            <button class="btn btn-ghost" onclick="clearScores()">🗑️ I-clear</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
